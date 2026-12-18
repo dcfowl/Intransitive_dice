@@ -1,0 +1,292 @@
+Yes. The construction in your Python file can be proved algebraically. In fact, the proof establishes something stronger than the code's sample checks:
+
+> For any prime \\(p\equiv3\pmod4\\) for which the code finds an offset \\(a\\) satisfying its partial-sum condition, the \\(p\\) dice constructed by the code realise the complete Paley tournament \\(P_p\\). Every die has \\(p-1\\) faces, all dice have equal means, and every pairwise net comparison has the same absolute margin \\(2h\\).
+
+The key is a quadratic-character identity. I will derive it rather than rely on the numerical tests.
+
+paley_eight_tournament.py
+
+## **1. Definitions and construction**
+
+Let \\(p\\) be prime, \\(p\equiv3\pmod4\\). Define the quadratic character (Legendre symbol)
+
+\\[ \chi(x)= \begin{cases} 0 & x\equiv0\pmod p,\\\ +1 & x\text{ is a nonzero quadratic residue},\\\ -1 & x\text{ is a quadratic non-residue}. \end{cases} \\]
+
+Let \\(Q\\) be the set of nonzero quadratic residues modulo \\(p\\). It has
+
+\\[ |Q|=\frac{p-1}{2} \\]
+
+elements.
+
+Define
+
+\\[ S=\sum\_{t=1}^{p-1}t\chi(t),\qquad h=-\frac{S}{p}. \\]
+
+The code calculates \\(h\\), then finds an integer \\(a\\) satisfying
+
+\\[ \boxed{H(a):=\sum\_{t=1}^{a}\chi(t)=h.} \\]
+
+Set
+
+\\[ b=p-1-a. \\]
+
+For every die label \\(i\in\mathbb F_p\\), construct its faces in two blocks. For each \\(q\in Q\\), the two corresponding residues are
+
+\\[ r_a(qi)=[a+qi]\_p, \qquad r_b(qi)=[b+qi]\_p, \\]
+
+where \\([x]\_p\\) is the least nonnegative residue modulo \\(p\\).
+
+The actual face values are these residues plus one, with a different multiple of \\(p\\) added for each face position. This makes the face positions occupy disjoint numerical blocks, without changing comparisons between corresponding positions.
+
+## **2. The central identity**
+
+First observe that, since \\(p\equiv3\pmod4\\),
+
+\\[ \chi(-1)=-1. \\]
+
+Also,
+
+\\[ b\equiv-1-a\pmod p. \\]
+
+Therefore,
+
+\\[ \boxed{[b+x]\_p=p-1-[a-x]\_p.} \\]
+
+This identity explains why the construction uses two complementary offsets.
+
+For two labels \\(i\ne j\\), let
+
+\\[ s_a(q;i,j) =\operatorname{sgn}\left([a+qi]\_p-[a+qj]\_p\right). \\]
+
+The corresponding comparison in the second block is
+
+\\[ s_b(q;i,j)=-s_a(-q;i,j). \\]
+
+Because \\(-Q\\) is exactly the set of nonzero quadratic non-residues, adding the two blocks gives
+
+\\[ \begin{aligned} M(i,j) &=\sum\_{q\in Q}s_a(q;i,j) -\sum\_{q\in -Q}s_a(q;i,j)\\\ &=\sum\_{q=1}^{p-1}\chi(q)s_a(q;i,j). \end{aligned} \\]
+
+This is the net positional win margin of die \\(i\\) over die \\(j\\).
+
+The remaining task is to evaluate this character-weighted sum.
+
+## **3. Evaluate the character sum**
+
+Let
+
+\\[ d=i-j\ne0\pmod p, \qquad t=qd\pmod p, \qquad \lambda=jd^{-1}\pmod p. \\]
+
+As \\(q\\) runs over all nonzero residues modulo \\(p\\), so does \\(t\\). Moreover,
+
+\\[ qj=\lambda t,\qquad qi=(\lambda+1)t, \\]
+
+and
+
+\\[ \chi(q)=\chi(t)\chi(d). \\]
+
+For a fixed \\(t\\), write
+
+\\[ x=[a+\lambda t]\_p. \\]
+
+The comparison is between \\(x\\) and \\([x+t]\_p\\). Since \\(1\le t\le p-1\\),
+
+\\[ \operatorname{sgn}([x+t]\_p-x) = 1-2\left\lfloor\frac{a+(\lambda+1)t}{p}\right\rfloor +2\left\lfloor\frac{a+\lambda t}{p}\right\rfloor. \\]
+
+This follows because the two floor terms differ by one precisely when adding \\(t\\) causes a wrap modulo \\(p\\).
+
+Define the auxiliary sum
+
+\\[ F(m)=\sum\_{t=1}^{p-1} \chi(t)\left\lfloor\frac{a+mt}{p}\right\rfloor. \\]
+
+We will show that
+
+\\[ \boxed{F(m)=-hm,\quad 0\le m\le p.} \\]
+
+This is the central identity behind your construction.
+
+### **Proof of the auxiliary identity**
+
+We know that
+
+\\[ \sum\_{t=1}^{p-1}\chi(t)=0 \\]
+
+and, by definition,
+
+\\[ S=\sum\_{t=1}^{p-1}t\chi(t)=-ph. \\]
+
+For \\(1\le m\le p-1\\), define
+
+\\[ B=\sum\_{v=1}^{p-1}\chi(v)[a+v]\_p. \\]
+
+Expanding the least residues gives
+
+\\[ \begin{aligned} B &=\sum\_{v=1}^{p-1}\chi(v) \left(a+v-p\\,\mathbf1\_{v\ge p-a}\right)\\\ &=S-p\sum\_{v=p-a}^{p-1}\chi(v). \end{aligned} \\]
+
+Because \\(\chi(-1)=-1\\),
+
+\\[ \sum\_{v=p-a}^{p-1}\chi(v) =-\sum\_{r=1}^{a}\chi(r) =-H(a). \\]
+
+Consequently,
+
+\\[ B=S+pH(a). \\]
+
+But your construction chooses \\(a\\) such that \\(H(a)=h\\), and \\(S=-ph\\). Therefore
+
+\\[ \boxed{B=0.} \\]
+
+Now put \\(v=[mt]\_p\\). Since \\(m\ne0\\), this is a permutation of the nonzero residues, and
+
+\\[ \chi(t)=\chi(m)\chi(v). \\]
+
+Thus
+
+\\[ \begin{aligned} \sum\_{t=1}^{p-1}\chi(t)[a+mt]\_p &=\chi(m)\sum\_{v=1}^{p-1}\chi(v)[a+v]\_p\\\ &=\chi(m)B\\\ &=0. \end{aligned} \\]
+
+Using
+
+\\[ p\left\lfloor\frac{a+mt}{p}\right\rfloor =a+mt-[a+mt]\_p, \\]
+
+we obtain
+
+\\[ \begin{aligned} pF(m) &=a\sum_t\chi(t)+m\sum_t t\chi(t) -\sum_t\chi(t)[a+mt]\_p\\\ &=mS\\\ &=-mph. \end{aligned} \\]
+
+Hence \\(F(m)=-hm\\). The identity also holds at \\(m=0\\) and \\(m=p\\) directly.
+
+This completes the auxiliary proof.
+
+### **Return to the dice comparison**
+
+Summing the sign expression over all \\(t\\) gives
+
+\\[ \begin{aligned} \sum\_{t=1}^{p-1}\chi(t) \operatorname{sgn}([a+(\lambda+1)t]\_p-[a+\lambda t]\_p) &=-2(F(\lambda+1)-F(\lambda))\\\ &=-2(-h)\\\ &=2h. \end{aligned} \\]
+
+Remembering the factor \\(\chi(d)\\), we obtain
+
+\\[ \boxed{M(i,j)=2h\chi(i-j).} \\]
+
+This is exactly the formula asserted in your code.
+
+## **4. Consequences: the dice really realise the Paley tournament**
+
+For every pair \\(i\ne j\\),
+
+\\[ M(i,j)= \begin{cases} +2h & \text{if }i-j\text{ is a quadratic residue},\\\ -2h & \text{otherwise}. \end{cases} \\]
+
+Provided \\(h>0\\), the sign is never zero. Therefore:
+
+- Every pair has a strict winner.
+- There are no tied matchups.
+- The winner is determined exactly by the Paley tournament rule.
+- Every pair has the same absolute net margin, \\(2h\\).
+
+There is one further detail worth establishing: the code compares corresponding face positions, whereas actual dice are rolled independently.
+
+Let \\(n=p-1\\). Each die has one face in each of \\(n\\) numerical blocks, with block \\(r\\) containing values from \\(pr+1\\) through \\(pr+p\\). In an independent-roll comparison, the comparison of block \\(r\\) of die \\(i\\) against block \\(s\\) of die \\(j\\) cancels with the comparison of block \\(s\\) of die \\(i\\) against block \\(r\\) of die \\(j\\), whenever \\(r\ne s\\).
+
+Only the \\(n\\) same-block comparisons remain. These are exactly the comparisons performed by `zip()` in your verification code.
+
+Therefore the identity proves the actual independent-roll result, not merely an artificial positional tournament.
+
+There are \\(n^2=(p-1)^2\\) independent-roll outcomes, no ties, and hence
+
+\\[ \boxed{ P(i\text{ beats }j) =\frac{(p-1)^2+2h\chi(i-j)} {2(p-1)^2}. } \\]
+
+## **5. All dice have equal means**
+
+This is another useful property of your construction.
+
+Recall
+
+\\[ [b+x]\_p=p-1-[a-x]\_p. \\]
+
+The sum of the residue portions of die \\(i\\) is therefore
+
+\\[ \frac{(p-1)^2}{2} + \sum\_{q\in Q} \left([a+qi]\_p-[a-qi]\_p\right). \\]
+
+For \\(i=0\\), the second term is zero.
+
+For \\(i\ne0\\), the sum becomes
+
+\\[ \chi(i)\sum\_{x=1}^{p-1}\chi(x)[a+x]\_p. \\]
+
+But this last sum is precisely \\(B\\), which we proved is zero.
+
+Thus the residue sum is independent of the die label. The block offsets and the added ones are also identical for every die.
+
+Consequently,
+
+\\[ \boxed{\text{All }p\text{ dice have exactly equal face sums and equal means.}} \\]
+
+This is a particularly nice consequence: the same condition \\(H(a)=h\\) that produces the uniform tournament margin also produces equal expected values.
+
+## **6. Applying the proof to your&#x20;**\\(p=200723\\)**&#x20;example**
+
+I checked the parameters used by your code:
+
+# **Your generated construction**
+
+Prime modulus
+
+# **200,723**
+
+Faces per die
+
+# **200,722**
+
+Character-sum parameter \\(h\\)
+
+# **153**
+
+Chosen offset \\(a\\)
+
+# **25,437**
+
+\\[ M(i,j)=306\chi(i-j) \\]
+
+The net win margin for every pair of dice is 306.
+
+For the Schütte property, the Graham–Spencer theorem establishes that a Paley tournament has \\(S_k\\) whenever
+
+\\[ p>k^2 2^{2k-2}. \\]
+
+For \\(k=7\\), this threshold is
+
+\\[ 7^2 2^{12}=200704. \\]
+
+Since \\(200723>200704\\), your tournament has \\(S_7\\), and therefore also \\(S_6\\).&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cambridge.org\&sz=32)
+
+Cambridge Core+1
+
+
+
+## **7. What has been proved, and what remains open**
+
+Algebraic result established
+
+The proof establishes the following conditional theorem.
+
+**Theorem.** Let \\(p\equiv3\pmod4\\) be prime. Define
+
+\\[ h=-\frac1p\sum\_{t=1}^{p-1}t\chi(t). \\]
+
+If there exists \\(a\\), \\(1\le a\le p-1\\), such that
+
+\\[ \sum\_{t=1}^{a}\chi(t)=h, \\]
+
+then the construction in your code produces \\(p\\) dice with \\(p-1\\) faces each, such that:
+
+1. Their tournament is exactly \\(P_p\\).
+2. Every matchup is strict, with no ties.
+3. Every matchup has the same absolute net margin \\(2h\\).
+4. Every die has the same arithmetic mean.
+
+**One remaining issue:** this proof is conditional on the existence of the offset \\(a\\). Your code searches for it, but the proof above does not establish that such an offset exists for every prime \\(p\equiv3\pmod4\\). That is the next mathematical question if you want to claim a universal construction.
+
+I would separate the research into two results:
+
+- **Result A:** The construction theorem above, which is now proved.
+- **Result B:** A theorem establishing for which primes the required offset always exists.
+
+Result B is especially important if you want to publish this as a general construction rather than a family of computational examples.
