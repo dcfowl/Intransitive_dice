@@ -1,0 +1,723 @@
+# A \(p-1\)-Face Dice Construction for Paley Tournaments
+
+## Abstract
+
+We present a construction of \(p\) nontransitive dice, each having \(p-1\) faces, whose pairwise win/loss relationships realise the Paley tournament \(P_p\), where \(p\) is a prime satisfying \(p\equiv3\pmod4\).
+
+The construction uses the quadratic character modulo \(p\) and a specially selected offset \(a\). Under the condition
+
+\[
+\sum_{t=1}^{a}\chi(t)
+=
+-\frac{1}{p}\sum_{t=1}^{p-1}t\chi(t),
+\]
+
+we prove that:
+
+1. The dice realise the complete Paley tournament \(P_p\).
+2. Every pairwise matchup has a strict winner.
+3. Every pairwise matchup has the same absolute net comparison margin.
+4. All dice have equal face sums and therefore equal arithmetic means.
+
+The proof is conditional on the existence of an offset satisfying the stated character-sum condition. Establishing the existence of such an offset for every prime \(p\equiv3\pmod4\) remains a separate question.
+
+---
+
+## 1. Definitions
+
+Let \(p\) be a prime satisfying
+
+\[
+p\equiv3\pmod4.
+\]
+
+Define the quadratic character modulo \(p\):
+
+\[
+\chi(x)=
+\begin{cases}
+0 & x\equiv0\pmod p,\\
++1 & x\text{ is a nonzero quadratic residue modulo }p,\\
+-1 & x\text{ is a quadratic non-residue modulo }p.
+\end{cases}
+\]
+
+Let \(Q\) denote the set of nonzero quadratic residues modulo \(p\). Then
+
+\[
+|Q|=\frac{p-1}{2}.
+\]
+
+Since \(p\equiv3\pmod4\), we have
+
+\[
+\chi(-1)=-1.
+\]
+
+Define
+
+\[
+S=\sum_{t=1}^{p-1}t\chi(t)
+\]
+
+and
+
+\[
+h=-\frac{S}{p}.
+\]
+
+The construction requires an integer \(a\), with \(1\leq a\leq p-1\), satisfying
+
+\[
+\boxed{
+\sum_{t=1}^{a}\chi(t)=h.
+}
+\]
+
+Set
+
+\[
+b=p-1-a.
+\]
+
+Throughout, \([x]_p\) denotes the least nonnegative residue of \(x\) modulo \(p\).
+
+---
+
+## 2. Construction of the dice
+
+Construct \(p\) dice, labelled by the elements of \(\mathbb F_p\).
+
+Each die has \(p-1\) faces, arranged into two blocks of \((p-1)/2\) faces.
+
+For each die label \(i\in\mathbb F_p\), and each quadratic residue \(q\in Q\), define the residue portions of its faces as
+
+\[
+[a+qi]_p
+\]
+
+and
+
+\[
+[b+qi]_p.
+\]
+
+The actual face values are obtained by adding one and assigning a separate multiple of \(p\) to each face position.
+
+More explicitly, enumerate the elements of \(Q\) as
+
+\[
+q_0,q_1,\ldots,q_{(p-3)/2}.
+\]
+
+For each \(r=0,\ldots,p-2\), define
+
+\[
+f_r(i)=
+\begin{cases}
+pr+[a+q_ri]_p+1,
+&0\leq r<(p-1)/2,\\[4pt]
+pr+[b+q_{r-(p-1)/2}i]_p+1,
+&(p-1)/2\leq r<p-1.
+\end{cases}
+\]
+
+The die labelled \(i\) consists of the faces
+
+\[
+D_i=\{f_0(i),f_1(i),\ldots,f_{p-2}(i)\}.
+\]
+
+Each die therefore has exactly
+
+\[
+\boxed{p-1\text{ faces}.}
+\]
+
+---
+
+## 3. Main theorem
+
+**Theorem.** Let \(p\equiv3\pmod4\) be prime. Suppose there exists an integer \(a\), \(1\leq a\leq p-1\), satisfying
+
+\[
+\sum_{t=1}^{a}\chi(t)
+=
+-\frac{1}{p}\sum_{t=1}^{p-1}t\chi(t).
+\]
+
+Then the dice constructed above realise the Paley tournament \(P_p\).
+
+For every pair of distinct labels \(i,j\in\mathbb F_p\), the net comparison margin is
+
+\[
+\boxed{
+M(i,j)=2h\chi(i-j).
+}
+\]
+
+Consequently, if \(h>0\), every pairwise matchup has a strict winner, and every pair has the same absolute net margin \(2h\).
+
+Furthermore, all dice have equal face sums and equal arithmetic means.
+
+---
+
+## 4. Proof of the pairwise comparison identity
+
+### 4.1 Complementary offsets
+
+Since
+
+\[
+b=p-1-a\equiv-1-a\pmod p,
+\]
+
+we have
+
+\[
+\boxed{
+[b+x]_p=p-1-[a-x]_p.
+}
+\]
+
+For two distinct dice \(i,j\), define
+
+\[
+s_a(q;i,j)
+=
+\operatorname{sgn}
+\left(
+[a+qi]_p-[a+qj]_p
+\right).
+\]
+
+The corresponding comparison in the second block is
+
+\[
+s_b(q;i,j)=-s_a(-q;i,j).
+\]
+
+Because \(\chi(-1)=-1\), the set \(-Q\) is exactly the set of nonzero quadratic non-residues.
+
+Adding the comparisons from the two blocks gives
+
+\[
+\begin{aligned}
+M(i,j)
+&=\sum_{q\in Q}s_a(q;i,j)
+-\sum_{q\in -Q}s_a(q;i,j)\\
+&=\sum_{q=1}^{p-1}\chi(q)s_a(q;i,j).
+\end{aligned}
+\]
+
+Thus
+
+\[
+\boxed{
+M(i,j)=
+\sum_{q=1}^{p-1}
+\chi(q)
+\operatorname{sgn}
+\left(
+[a+qi]_p-[a+qj]_p
+\right).
+}
+\]
+
+### 4.2 Change of variables
+
+Let
+
+\[
+d=i-j\neq0\pmod p
+\]
+
+and define
+
+\[
+t=qd\pmod p,
+\qquad
+\lambda=jd^{-1}\pmod p.
+\]
+
+As \(q\) runs over the nonzero residues modulo \(p\), so does \(t\).
+
+We have
+
+\[
+qj=\lambda t
+\]
+
+and
+
+\[
+qi=(\lambda+1)t.
+\]
+
+Also,
+
+\[
+\chi(q)=\chi(t)\chi(d).
+\]
+
+Consequently,
+
+\[
+M(i,j)
+=
+\chi(d)
+\sum_{t=1}^{p-1}
+\chi(t)
+\operatorname{sgn}
+\left(
+[a+(\lambda+1)t]_p-[a+\lambda t]_p
+\right).
+\]
+
+We now evaluate the character-weighted sum.
+
+### 4.3 An auxiliary floor-sum identity
+
+Define
+
+\[
+F(m)=
+\sum_{t=1}^{p-1}
+\chi(t)
+\left\lfloor\frac{a+mt}{p}\right\rfloor.
+\]
+
+We will prove that
+
+\[
+\boxed{F(m)=-hm,\qquad 0\leq m\leq p.}
+\]
+
+First, define
+
+\[
+B=\sum_{v=1}^{p-1}\chi(v)[a+v]_p.
+\]
+
+Using
+
+\[
+[a+v]_p
+=
+a+v-p\mathbf1_{v\geq p-a},
+\]
+
+we obtain
+
+\[
+\begin{aligned}
+B
+&=
+a\sum_{v=1}^{p-1}\chi(v)
++\sum_{v=1}^{p-1}v\chi(v)
+-p\sum_{v=p-a}^{p-1}\chi(v).
+\end{aligned}
+\]
+
+Since
+
+\[
+\sum_{v=1}^{p-1}\chi(v)=0
+\]
+
+and
+
+\[
+\sum_{v=1}^{p-1}v\chi(v)=S,
+\]
+
+we have
+
+\[
+B=S-p\sum_{v=p-a}^{p-1}\chi(v).
+\]
+
+Substituting \(v=p-r\), and using \(\chi(-1)=-1\),
+
+\[
+\sum_{v=p-a}^{p-1}\chi(v)
+=
+-\sum_{r=1}^{a}\chi(r).
+\]
+
+Therefore
+
+\[
+B=S+p\sum_{r=1}^{a}\chi(r).
+\]
+
+By the offset condition,
+
+\[
+\sum_{r=1}^{a}\chi(r)=h
+\]
+
+and, by definition,
+
+\[
+S=-ph.
+\]
+
+It follows that
+
+\[
+\boxed{B=0.}
+\]
+
+Now consider any \(m\) with \(1\leq m\leq p-1\).
+
+The substitution
+
+\[
+v=[mt]_p
+\]
+
+permutes the nonzero residues modulo \(p\). Furthermore,
+
+\[
+\chi(t)=\chi(m)\chi(v).
+\]
+
+Hence
+
+\[
+\begin{aligned}
+\sum_{t=1}^{p-1}\chi(t)[a+mt]_p
+&=
+\chi(m)
+\sum_{v=1}^{p-1}\chi(v)[a+v]_p\\
+&=\chi(m)B\\
+&=0.
+\end{aligned}
+\]
+
+Using
+
+\[
+p\left\lfloor\frac{a+mt}{p}\right\rfloor
+=
+a+mt-[a+mt]_p,
+\]
+
+we get
+
+\[
+\begin{aligned}
+pF(m)
+&=
+a\sum_{t=1}^{p-1}\chi(t)
++m\sum_{t=1}^{p-1}t\chi(t)\\
+&\qquad-
+\sum_{t=1}^{p-1}\chi(t)[a+mt]_p\\
+&=mS\\
+&=-mph.
+\end{aligned}
+\]
+
+Thus
+
+\[
+F(m)=-hm.
+\]
+
+The identity also holds directly for \(m=0\) and \(m=p\).
+
+Therefore
+
+\[
+\boxed{F(m)=-hm,\qquad 0\leq m\leq p.}
+\]
+
+### 4.4 Evaluation of the comparison sum
+
+For \(1\leq t\leq p-1\),
+
+\[
+[a+(\lambda+1)t]_p-[a+\lambda t]_p
+\]
+
+has the same sign as
+
+\[
+1-
+2\left(
+\left\lfloor\frac{a+(\lambda+1)t}{p}\right\rfloor
+-
+\left\lfloor\frac{a+\lambda t}{p}\right\rfloor
+\right).
+\]
+
+This follows because adding \(t\), with \(0<t<p\), either produces no modular wrap or produces exactly one wrap.
+
+Multiplying by \(\chi(t)\) and summing gives
+
+\[
+\begin{aligned}
+&\sum_{t=1}^{p-1}
+\chi(t)
+\operatorname{sgn}
+\left(
+[a+(\lambda+1)t]_p-[a+\lambda t]_p
+\right)\\
+&=-2\big(F(\lambda+1)-F(\lambda)\big).
+\end{aligned}
+\]
+
+Using the auxiliary identity,
+
+\[
+\begin{aligned}
+-2\big(F(\lambda+1)-F(\lambda)\big)
+&=-2\big(-h(\lambda+1)+h\lambda\big)\\
+&=2h.
+\end{aligned}
+\]
+
+Therefore
+
+\[
+M(i,j)=2h\chi(d).
+\]
+
+Since \(d=i-j\),
+
+\[
+\boxed{
+M(i,j)=2h\chi(i-j).
+}
+\]
+
+This completes the proof of the pairwise comparison identity.
+
+---
+
+## 5. Independent dice rolls and the actual win probability
+
+The construction assigns each face to a separate numerical block:
+
+\[
+pr+1,\ldots,pr+p.
+\]
+
+Every face in block \(r\) is smaller than every face in block \(s\) whenever \(r<s\).
+
+Consider two dice \(D_i,D_j\). In an independent-roll comparison, the outcome from block \(r\) of \(D_i\) against block \(s\) of \(D_j\) cancels with the outcome from block \(s\) of \(D_i\) against block \(r\) of \(D_j\), whenever \(r\neq s\).
+
+Only comparisons between corresponding blocks remain.
+
+Thus the net margin over all \((p-1)^2\) independent-roll outcomes is exactly the positional margin
+
+\[
+M(i,j)=2h\chi(i-j).
+\]
+
+There are no ties, because different blocks have disjoint numerical ranges and corresponding-block comparisons have distinct residues for \(i\neq j\).
+
+Therefore
+
+\[
+P(D_i>D_j)
+=
+\frac{(p-1)^2+2h\chi(i-j)}
+{2(p-1)^2}.
+\]
+
+In particular,
+
+\[
+\boxed{
+P(D_i>D_j)=
+\begin{cases}
+\displaystyle\frac12+\frac{h}{(p-1)^2},
+&\chi(i-j)=1,\\[8pt]
+\displaystyle\frac12-\frac{h}{(p-1)^2},
+&\chi(i-j)=-1.
+\end{cases}
+}
+\]
+
+Every matchup has the same absolute probability advantage.
+
+---
+
+## 6. Proof that all dice have equal means
+
+The sum of the residue portions of die \(i\) is
+
+\[
+R_i=
+\sum_{q\in Q}
+\left(
+[a+qi]_p+[b+qi]_p
+\right).
+\]
+
+Using the complementary-offset identity,
+
+\[
+[b+qi]_p=p-1-[a-qi]_p,
+\]
+
+we obtain
+
+\[
+R_i=
+\frac{(p-1)^2}{2}
++
+\sum_{q\in Q}
+\left(
+[a+qi]_p-[a-qi]_p
+\right).
+\]
+
+If \(i=0\), the second term is zero.
+
+For \(i\neq0\), multiplication by \(i\) maps \(Q\) onto either \(Q\) or \(-Q\), depending on whether \(i\) is a quadratic residue.
+
+It follows that
+
+\[
+\sum_{q\in Q}
+\left(
+[a+qi]_p-[a-qi]_p
+\right)
+=
+\chi(i)
+\sum_{x=1}^{p-1}\chi(x)[a+x]_p.
+\]
+
+But the sum on the right is \(B\), which was proved to be zero.
+
+Consequently,
+
+\[
+\boxed{
+R_i=\frac{(p-1)^2}{2}
+}
+\]
+
+for every die label \(i\).
+
+The actual face values also include the same block offsets \(pr+1\) for every die. Therefore all dice have exactly equal face sums and equal arithmetic means.
+
+---
+
+## 7. Application to \(p=200723\)
+
+The supplied Python implementation selects the first prime satisfying
+
+\[
+p>7^2 2^{12}
+\]
+
+and
+
+\[
+p\equiv3\pmod4.
+\]
+
+It finds
+
+\[
+p=200723.
+\]
+
+The implementation reports
+
+\[
+h=153
+\]
+
+and
+
+\[
+a=25437.
+\]
+
+Thus
+
+\[
+d=p-1=200722
+\]
+
+and the pairwise net comparison margin is
+
+\[
+\boxed{M(i,j)=306\chi(i-j).}
+\]
+
+The Graham–Spencer theorem establishes that a Paley tournament \(P_p\) has Schütte property \(S_k\) if
+
+\[
+p>k^2 2^{2k-2}.
+\]
+
+For \(k=7\),
+
+\[
+7^2 2^{12}=200704.
+\]
+
+Since
+
+\[
+200723>200704,
+\]
+
+the resulting Paley tournament has property \(S_7\), and consequently also \(S_6\).
+
+The dice construction therefore realises a tournament with Schütte property \(S_7\), using \(p-1\) faces per die.
+
+---
+
+## 8. Conclusions and remaining questions
+
+The construction theorem is established, subject to the existence of the required offset.
+
+For any prime \(p\equiv3\pmod4\) admitting an integer \(a\) satisfying
+
+\[
+\sum_{t=1}^{a}\chi(t)
+=
+-\frac{1}{p}\sum_{t=1}^{p-1}t\chi(t),
+\]
+
+the construction produces:
+
+- \(p\) dice;
+- \(p-1\) faces per die;
+- the complete Paley tournament \(P_p\);
+- no tied pairwise matchups;
+- identical absolute net comparison margins;
+- equal face sums and equal arithmetic means.
+
+### The remaining open question
+
+The proof does not establish that the required offset \(a\) exists for every prime \(p\equiv3\pmod4\).
+
+The supplied Python code searches for such an offset. Establishing a general existence theorem would turn the conditional construction into a universal construction for the relevant prime class.
+
+### Research significance
+
+The construction provides a candidate improvement over general constructions requiring \(p\) faces for odd-order tournaments.
+
+It is particularly interesting for Paley tournaments in the congruence class
+
+\[
+p\equiv3\pmod8,
+\]
+
+where the existing Bednay–Bozóki half-face construction does not provide a general solution.
+
+The algebraic identity
+
+\[
+\boxed{M(i,j)=2h\chi(i-j)}
+\]
+
+is the central result: it explains why the construction produces the Paley tournament, why the winning margin is uniform, and why all dice have equal means.
