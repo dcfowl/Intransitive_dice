@@ -1,0 +1,74 @@
+## Section 3 — Equal Means (Theorem B)
+
+As in Sections 1–2, `a` satisfies the standing hypothesis `(∗): F(a) = 0`, and we write `b = p-1-a`.
+
+### 3.1 The row-sum function E(j)
+
+For die `j`, define `E(j)` as the sum of its row values before the block offsets `pr` and `+1` are added:
+
+```latex
+E(j) \;:=\; \sum_{r=0}^{p-2} \text{row}_r(j) \;=\; \sum_{q \in Q} \Big( [a+qj]_p + [b+qj]_p \Big).
+```
+
+**Proposition 3.1.** *Under hypothesis `(\ast)`, `E(j) = (p-1)^2/2` for every `j \in \{0,\dots,p-1\}`.*
+
+*Proof.* By Lemma 2.1 (complementary-offset identity), `[b+qj]_p = p-1-[a-qj]_p`. Substituting:
+
+```latex
+E(j) = \sum_{q\in Q}\Big([a+qj]_p + (p-1) - [a-qj]_p\Big) = (p-1)|Q| + \sum_{q\in Q}\big([a+qj]_p - [a-qj]_p\big).
+```
+
+Since `|Q| = (p-1)/2`, the first term is `(p-1)^2/2`.
+
+For the second term: as in Section 2.1, the map `q \mapsto -q` is a bijection from `Q` onto `N = \{1,\dots,p-1\}\setminus Q` (because `\chi(-1)=-1`). Writing `[a-qj]_p = [a+(-q)j]_p` and substituting `q' = -q`:
+
+```latex
+\sum_{q\in Q}[a-qj]_p = \sum_{q'\in N}[a+q'j]_p.
+```
+
+Hence
+
+```latex
+\sum_{q\in Q}\big([a+qj]_p-[a-qj]_p\big) = \sum_{q\in Q}[a+qj]_p - \sum_{q'\in N}[a+q'j]_p = \sum_{s=1}^{p-1}\chi(s)[a+sj]_p,
+```
+
+since `\chi(s)=+1` for `s\in Q` and `\chi(s)=-1` for `s\in N`, so this signed combination is exactly `\sum_s \chi(s)[a+sj]_p`.
+
+It remains to show this sum vanishes for every `j`.
+
+- **Case `j \ne 0`:** Lemma 2.3 (Section 2.3), applied with `m=j` (valid since `1 \le j \le p-1`), gives `\sum_{s=1}^{p-1}\chi(s)[a+sj]_p = \chi(j)\,B`. By Lemma 2.2, `B = F(a)`, and by hypothesis `(\ast)`, `F(a)=0`. So the sum is `0`.
+- **Case `j=0`:** Directly, `[a+s\cdot 0]_p = [a]_p = a` for every `s`, so `\sum_{s=1}^{p-1}\chi(s)[a+s\cdot 0]_p = a\sum_{s=1}^{p-1}\chi(s) = a\cdot 0 = 0`.
+
+In both cases the second term of `E(j)` vanishes, so `E(j) = (p-1)^2/2` for every `j`. ∎
+
+### 3.2 The common face sum
+
+**Theorem B (Equal Means).** *Under hypothesis `(\ast)`, every die `D_j` has the same sum of faces, namely*
+
+```latex
+\boxed{\sum_{f \in D_j} f \;=\; p\cdot\frac{(p-1)(p-2)}{2} \;+\; \frac{(p-1)^2}{2} \;+\; (p-1),}
+```
+
+*independent of `j`. Equivalently, all `p` dice have the same mean face value.*
+
+*Proof.* From Section 1, `f_r(j) = pr + \text{row}_r(j) + 1` for `r=0,\dots,p-2`. Summing over `r`:
+
+```latex
+\sum_{f\in D_j} f = \sum_{r=0}^{p-2}\big(pr + \text{row}_r(j) + 1\big) = p\sum_{r=0}^{p-2} r \;+\; \sum_{r=0}^{p-2}\text{row}_r(j) \;+\; (p-1).
+```
+
+The first sum is `p \cdot \frac{(p-2)(p-1)}{2}`, independent of `j`. The middle sum is exactly `E(j)`, which Proposition 3.1 shows equals `(p-1)^2/2` for every `j`. The last term, `p-1`, is the count of rows, also independent of `j`. Hence the total is
+
+```latex
+p\cdot\frac{(p-1)(p-2)}{2} + \frac{(p-1)^2}{2} + (p-1),
+```
+
+the same value for every die `j`. Since every die has the same number of faces (`p-1`, by Proposition 1(a)), equal face sums are equivalent to equal means. ∎
+
+### 3.3 Remark on the shared mechanism
+
+Theorem A (margin) and Theorem B (equal means) both depend on the same condition on the offset a: F(a)=0, equivalently B=0. Theorem A uses this condition through the floor-sum identity G(m)=-hm, while Theorem B uses it directly through Lemma 2.3. Thus the two properties are simultaneous consequences of a single algebraic condition on the offset. Section 5's existence theorem, together with the positivity of h, therefore supplies the necessary foundation for both results.
+
+---
+
+Ready for Section 4 (the win-probability corollary and regularity) when you are.
