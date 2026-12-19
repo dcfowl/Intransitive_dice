@@ -1,0 +1,121 @@
+## Section 2 — The Margin Identity (Theorem A)
+
+Throughout, `a` satisfies the standing hypothesis `(∗): F(a) = 0`, where `F(b) = Σ_{t=0}^{p-1} χ(t-b)t`. Recall from Section 1, equation (1.1):
+
+```latex
+M(i,j) \;=\; \sum_{q \in Q} \Big[ \operatorname{sgn}\big([a+qi]_p - [a+qj]_p\big) \;+\; \operatorname{sgn}\big([b+qi]_p - [b+qj]_p\big) \Big], \qquad b := p-1-a.
+```
+
+### 2.1 Reduction to a sum over all nonzero residues
+
+**Lemma 2.1 (Complementary-offset identity).** For any integer `x`, `[b+x]_p = p-1-[a-x]_p`.
+
+*Proof.* Let `u = [a-x]_p`, so `a-x \equiv u \pmod p`, i.e. `x \equiv a-u \pmod p`. Then `b+x = (p-1-a)+x \equiv (p-1-a)+(a-u) = p-1-u \pmod p`. Since `0 \le u \le p-1`, we have `0 \le p-1-u \le p-1`, so this is already the reduced representative: `[b+x]_p = p-1-u = p-1-[a-x]_p`. ∎
+
+Applying Lemma 2.1 with `x=qi` and `x=qj`:
+
+```latex
+\operatorname{sgn}\big([b+qi]_p-[b+qj]_p\big) = \operatorname{sgn}\big([a-qj]_p-[a-qi]_p\big) = -\operatorname{sgn}\big([a+(-q)i]_p-[a+(-q)j]_p\big).
+```
+
+Since `p \equiv 3 \pmod 4`, `\chi(-1)=-1`, so `-q` is a non-residue whenever `q \in Q`; the map `q \mapsto -q` is therefore a bijection from `Q` onto `N := \{1,\dots,p-1\}\setminus Q`. Substituting `q' = -q`:
+
+```latex
+\sum_{q\in Q} \operatorname{sgn}\big([b+qi]_p-[b+qj]_p\big) = -\sum_{q'\in N} \operatorname{sgn}\big([a+q'i]_p-[a+q'j]_p\big).
+```
+
+Combining with the `Q`-sum (where `\chi \equiv +1`) and this `N`-sum (now carrying a `-1` sign, matching `\chi \equiv -1` on `N`):
+
+```latex
+\boxed{M(i,j) \;=\; \sum_{s=1}^{p-1} \chi(s)\,\operatorname{sgn}\big([a+si]_p - [a+sj]_p\big).} \tag{2.1}
+```
+
+### 2.2 Change of variables
+
+Fix `i \ne j`, let `d = i-j \ne 0`. Let `\lambda = [jd^{-1}]_p`, so `0 \le \lambda \le p-1`. Since `i = j+d`, we have `id^{-1} \equiv \lambda+1 \pmod p`. We use the integer representative `\lambda+1 \in \{1,\dots,p\}` in the expressions below. In particular, when `\lambda = p-1`, the integer `\lambda+1=p` represents zero modulo `p`.
+
+Substitute `s = td^{-1}` in (2.1); as `s` ranges over `\{1,\dots,p-1\}`, so does `t` (since `d` is invertible), and `\chi(s) = \chi(t)\chi(d^{-1}) = \chi(t)\chi(d)` (using `\chi(d^{-1})=\chi(d)`, as `\chi(d)=\pm1`). Since `si \equiv t(\lambda+1)` and `sj \equiv t\lambda \pmod p`, and `[\cdot]_p` depends only on residue class, we may write
+
+```latex
+[a+si]_p = [a+(\lambda+1)t]_p, \qquad [a+sj]_p = [a+\lambda t]_p,
+```
+
+with `\lambda+1` taken as the integer in `\{1,\dots,p\}` fixed above. Hence
+
+```latex
+M(i,j) \;=\; \chi(d)\sum_{t=1}^{p-1} \chi(t)\,\operatorname{sgn}\big([a+(\lambda+1)t]_p - [a+\lambda t]_p\big). \tag{2.2}
+```
+
+Write `T(\lambda)` for the sum in (2.2); the goal is to show `T(\lambda) = 2h` for every `\lambda \in \{0,\dots,p-1\}`. Note this requires evaluating `G` at both `\lambda` and `\lambda+1`, with `\lambda+1` reaching the boundary value `p` exactly when `\lambda=p-1` — which is why Proposition 2.4 below is proved for the full range `0 \le m \le p`, not merely `0 \le m \le p-1`.
+
+### 2.3 The floor-sum function G and the key identity G(m) = -hm
+
+Define, for integers `m`,
+
+```latex
+G(m) \;=\; \sum_{t=1}^{p-1} \chi(t)\left\lfloor \frac{a+mt}{p} \right\rfloor.
+```
+
+(`G` is distinct from the correlation function `F` used in `(\ast)` and in Section 5; the two must not be conflated.)
+
+**Lemma 2.2.** `F(a) = B`, where `B := \sum_{v=1}^{p-1}\chi(v)[a+v]_p`. Consequently, hypothesis `(\ast)` is equivalent to `B=0`.
+
+*Proof.* In `F(a) = \sum_{t=0}^{p-1}\chi(t-a)t`, substitute `v = [t-a]_p`; as `t` ranges over `\{0,\dots,p-1\}`, `v` ranges bijectively over `\{0,\dots,p-1\}` too, with `\chi(t-a)=\chi(v)` (periodicity of `\chi`) and `t = [a+v]_p` (since `t` is already the reduced representative of `a+v`). Hence `F(a) = \sum_{v=0}^{p-1}\chi(v)[a+v]_p = \sum_{v=1}^{p-1}\chi(v)[a+v]_p = B` (the `v=0` term vanishes as `\chi(0)=0`). ∎
+
+**Lemma 2.3.** For `1 \le m \le p-1`: `\sum_{t=1}^{p-1}\chi(t)[a+mt]_p = \chi(m)\,B`.
+
+*Proof.* As `t` ranges over `\{1,\dots,p-1\}`, `v := [mt]_p` ranges bijectively over `\{1,\dots,p-1\}` (as `m \not\equiv 0`), with `t \equiv vm^{-1}`, so `\chi(t) = \chi(v)\chi(m^{-1}) = \chi(v)\chi(m)`, and `[a+mt]_p = [a+v]_p`. Substituting: `\sum_t \chi(t)[a+mt]_p = \chi(m)\sum_v \chi(v)[a+v]_p = \chi(m)B`. ∎
+
+**Proposition 2.4.** Under hypothesis `(\ast)`, `G(m) = -hm` for every integer `m` with `0 \le m \le p`.
+
+*Proof.* For `1 \le m \le p-1`: since `a+mt \ge 0` for all `t` in range, `\lfloor (a+mt)/p \rfloor = \big((a+mt)-[a+mt]_p\big)/p` exactly (this holds for any nonnegative integer `a+mt`, however large). So
+
+```latex
+pG(m) = \sum_{t=1}^{p-1}\chi(t)(a+mt) - \sum_{t=1}^{p-1}\chi(t)[a+mt]_p = a\sum_t \chi(t) + m\sum_t t\chi(t) - \chi(m)B.
+```
+
+The first sum vanishes (`\sum_{t=1}^{p-1}\chi(t)=0`, equal numbers of residues and non-residues), the second is `mS = -mph` by definition of `h`, and the third vanishes by Lemma 2.3 and hypothesis `(\ast)` (`B=0`). So `pG(m) = -mph`, i.e. `G(m)=-mh`.
+
+For `m=0`: `G(0) = \lfloor a/p\rfloor \sum_t \chi(t) = 0` (as `0 \le a \le p-1`), matching `-h\cdot 0 = 0`.
+
+For `m=p`: `\lfloor(a+pt)/p\rfloor = t + \lfloor a/p\rfloor = t`, so `G(p) = \sum_t \chi(t)\cdot t = S = -ph`, matching `-h\cdot p`. ∎
+
+### 2.4 The sign-floor telescoping identity
+
+**Lemma 2.5.** For any integer `u` and any `t` with `0 < t < p`: `\operatorname{sgn}\big([u+t]_p - [u]_p\big) = 1 - 2\big(\lfloor(u+t)/p\rfloor - \lfloor u/p\rfloor\big)`.
+
+*Proof.* Write `u = pk+r` with `0 \le r < p`, so `\lfloor u/p\rfloor = k`. Then `u+t = pk+(r+t)`. If `r+t < p`: `\lfloor(u+t)/p\rfloor = k`, and `[u+t]_p - [u]_p = (r+t)-r = t > 0`, sign `+1`. If `r+t \ge p`: `\lfloor(u+t)/p\rfloor = k+1`, and `[u+t]_p-[u]_p = (r+t-p)-r = t-p < 0`, sign `-1`. In both cases, writing `\Delta := \lfloor(u+t)/p\rfloor-\lfloor u/p\rfloor \in \{0,1\}`, the sign equals `1-2\Delta`. ∎
+
+Apply Lemma 2.5 with `u = a+\lambda t` (so `u+t = a+(\lambda+1)t`):
+
+```latex
+\operatorname{sgn}\big([a+(\lambda+1)t]_p-[a+\lambda t]_p\big) = 1 - 2\left\lfloor\frac{a+(\lambda+1)t}{p}\right\rfloor + 2\left\lfloor\frac{a+\lambda t}{p}\right\rfloor.
+```
+
+### 2.5 Evaluating T(λ) and concluding the theorem
+
+Multiply by `\chi(t)` and sum over `t=1,\dots,p-1`:
+
+```latex
+T(\lambda) = \sum_{t=1}^{p-1}\chi(t) - 2\sum_{t=1}^{p-1}\chi(t)\left\lfloor\frac{a+(\lambda+1)t}{p}\right\rfloor + 2\sum_{t=1}^{p-1}\chi(t)\left\lfloor\frac{a+\lambda t}{p}\right\rfloor = 0 - 2G(\lambda+1) + 2G(\lambda).
+```
+
+Since `0 \le \lambda \le p-1`, both `\lambda` and `\lambda+1` lie in `\{0,\dots,p\}`, where Proposition 2.4 applies:
+
+```latex
+T(\lambda) = -2\big(G(\lambda+1)-G(\lambda)\big) = -2\big(-(\lambda+1)h - (-\lambda h)\big) = -2(-h) = 2h.
+```
+
+This value is independent of `\lambda` — the same `2h` for every pair `i,j` sharing a given difference `d=i-j`. Substituting into (2.2):
+
+**Theorem A (Margin Identity).** *Under hypothesis `(\ast)`, for every `i \ne j`,*
+
+```latex
+\boxed{M(i,j) = 2h\,\chi(i-j).}
+```
+
+By Proposition 1(b), the face sets of distinct dice are disjoint, so no independent roll can produce a tie. Since Section 5 establishes `h>0`, the margin is nonzero and the construction's orientation is exactly the Paley tournament: `D_i` beats `D_j` precisely when `i-j \in Q`. The win-probability corollary noted at the end of Section 1 is stated formally in Section 4.
+
+---
+
+Ready for Section 3 (equal means) when you are.
