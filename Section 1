@@ -1,0 +1,90 @@
+Both fixes incorporated. Here is the corrected Section 1, with Proposition 1(a) trimmed and Lemma 2's proof replaced by the tightened pairwise argument.
+
+## Section 1 — The Construction (revised)
+
+Fix `p ≡ 3 (mod 4)`, `p > 3`. Fix an offset `a ∈ {0, ..., p-1}` satisfying the **standing hypothesis**:
+
+```latex
+F(a) = 0. \tag{$\ast$}
+```
+
+(Hypothesis `(∗)` is not assumed to hold for a specific `a` chosen by convenience — its satisfiability for *every* `p ≡ 3 (mod 4)` is exactly the content of the existence theorem proved in Section 5. Sections 1–4 are conditional on `(∗)` holding for the particular `a` in use.)
+
+**Rows.** For each `q ∈ Q`, define two rows, indexed by the offsets `a` and `b := p-1-a`:
+
+```latex
+r_{a,q}(j) \;=\; [a + qj]_p, \qquad r_{b,q}(j) \;=\; [\,b+qj\,]_p, \qquad j = 0, \dots, p-1.
+```
+
+This gives `2|Q| = p-1` rows in total. Fix any ordering of these `p-1` rows and index them `r = 0, 1, \dots, p-2`; write `\text{row}_r(j)` for the value of row `r` at die `j` under this fixed ordering.
+
+**Dice.** Die `j` (for `j = 0, \dots, p-1`) consists of the `p-1` faces
+
+```latex
+f_r(j) \;=\; p\cdot r \;+\; \text{row}_r(j) \;+\; 1, \qquad r = 0, \dots, p-2.
+```
+
+**Proposition 1 (Well-formedness).** With `D_j := \{f_0(j), \dots, f_{p-2}(j)\}` denoting die `j`'s face set:
+
+(a) Each `D_j` has exactly `p-1` distinct faces.
+(b) The sets `D_0, \dots, D_{p-1}` are pairwise disjoint, and `⋃_j D_j = \{1, 2, \dots, p(p-1)\}` — every integer in this range is used exactly once across the whole construction.
+
+*Proof.*
+
+(a) Since `0 \le \text{row}_r(j) \le p-1`, each face satisfies `f_r(j) \in [pr+1,\, pr+p]`. These intervals are pairwise disjoint for distinct `r`, so the value of `f_r(j)` determines `r` uniquely, and faces from different rows are automatically distinct. Hence the `p-1` faces of `D_j`, one per row, are pairwise distinct. ∎(a)
+
+(b) By the same interval argument, row `r`'s faces always lie in `[pr+1, pr+p]`. For fixed row `(o,q)`, the map `j \mapsto [o+qj]_p` is an affine bijection on `\{0,\dots,p-1\}` (as `q \ne 0` is invertible mod `p`), so as `j` ranges over `0, \dots, p-1`, row `r` contributes the `p` distinct values `\{pr+1, \dots, pr+p\}` across the `p` dice — one value to each die. Summing over `r = 0, \dots, p-2` covers `\{1, \dots, p(p-1)\}` exactly once, and in particular no two dice share a face. ∎(b) ∎
+
+**Lemma 2 (Block cancellation).** For `i \ne j`, let
+
+```latex
+W(i,j) = |\{(x,y) \in D_i \times D_j : x > y\}|, \qquad L(i,j) = |\{(x,y) \in D_i \times D_j : x < y\}|,
+```
+
+so `W(i,j) + L(i,j) = (p-1)^2` (no two faces from different dice are ever equal, by Proposition 1(b)). Then
+
+```latex
+M(i,j) := W(i,j) - L(i,j) \;=\; \sum_{r=0}^{p-2} \operatorname{sgn}\big(\text{row}_r(i) - \text{row}_r(j)\big).
+```
+
+*Proof.* For distinct rows `r \ne r'`, consider the two comparisons `f_r(i) - f_{r'}(j)` and `f_{r'}(i) - f_r(j)`. Because the row intervals `[pr+1,pr+p]` and `[pr'+1,pr'+p]` are strictly ordered when `r \ne r'`, both signs depend only on the row indices, not on `i,j`. If `r < r'`, then `f_r(i) < f_{r'}(j)` and `f_{r'}(i) > f_r(j)` (each die's face in the lower-indexed row lies in a strictly lower interval than any face in the higher-indexed row). Consequently,
+
+```latex
+\operatorname{sgn}\big(f_r(i)-f_{r'}(j)\big) + \operatorname{sgn}\big(f_{r'}(i)-f_r(j)\big) = -1 + 1 = 0.
+```
+
+The same cancellation holds when `r > r'`. Summing over all ordered pairs of distinct rows,
+
+```latex
+\sum_{r \ne r'} \operatorname{sgn}\big(f_r(i)-f_{r'}(j)\big) = 0.
+```
+
+For the diagonal terms `r = r'`, the common block offset `pr` cancels directly:
+
+```latex
+\operatorname{sgn}\big(f_r(i)-f_r(j)\big) = \operatorname{sgn}\big(\text{row}_r(i)-\text{row}_r(j)\big).
+```
+
+Summing both parts over all `(p-1)^2` ordered pairs `(r,r')` gives
+
+```latex
+M(i,j) = \sum_{r\ne r'} \operatorname{sgn}\big(f_r(i)-f_{r'}(j)\big) + \sum_{r} \operatorname{sgn}\big(\text{row}_r(i)-\text{row}_r(j)\big) = \sum_{r=0}^{p-2} \operatorname{sgn}\big(\text{row}_r(i)-\text{row}_r(j)\big). \qquad\blacksquare
+```
+
+So, unpacking `row_r` over the two offsets `a, b=p-1-a` and all `q \in Q`:
+
+```latex
+M(i,j) \;=\; \sum_{q \in Q} \Big[ \operatorname{sgn}\big([a+qi]_p - [a+qj]_p\big) \;+\; \operatorname{sgn}\big([b+qi]_p - [b+qj]_p\big) \Big]. \tag{1.1}
+```
+
+**Note for Section 2.** `M(i,j)` as derived here is the exact net margin over all `(p-1)^2` independent face-pair outcomes — not a positional proxy for it. Once Section 2 establishes `M(i,j) = 2h\chi(i-j)`, the win probability follows immediately from `W(i,j)+L(i,j)=(p-1)^2` and `W(i,j)-L(i,j)=M(i,j)`:
+
+```latex
+P(D_i > D_j) \;=\; \frac{W(i,j)}{(p-1)^2} \;=\; \frac12 + \frac{h\,\chi(i-j)}{(p-1)^2},
+```
+
+which gives the exact tournament orientation provided `h \ne 0` (proved in Section 5). This will be stated formally as Section 4's corollary, once `M(i,j)=2h\chi(i-j)` is in hand.
+
+---
+
+Ready for Section 2 (the margin identity itself, via `G`), unless you want anything further adjusted here first.
