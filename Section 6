@@ -1,0 +1,110 @@
+Section 6 — The Search Algorithm for the Offset a (revised)
+
+Theorem C (Section 5) guarantees that a exists, with 0 \le a \le m := (p-1)/2; this section gives the algorithm that finds it, self-contained enough to run without any number-theory library, and analyzes its cost precisely.
+
+6.1 The algorithm
+
+The algorithm is the direct computational content of Theorem C's proof, with the guaranteed bound made explicit via a bounded loop rather than an open-ended search:
+
+def find_offset(p):
+    """
+    Find a with C(a) = h, for prime p = 3 (mod 4), p > 3.
+    Caller is responsible for ensuring p is such a prime; this function
+    does not independently verify that condition.
+    Returns (a, h).
+    """
+    m = (p - 1) // 2
+    is_square = bytearray(p)                 # p bytes
+    for x in range(1, m + 1):                # m squarings (x^2 == (p-x)^2 mod p)
+        is_square[(x * x) % p] = 1
+    chi = [0] + [1 if is_square[t] else -1 for t in range(1, p)]
+
+    S = sum(t * chi[t] for t in range(1, p))
+    assert S % p == 0, "p does not divide S -- p is not a valid prime (3 mod 4)"
+    h = -S // p
+
+    running = 0
+    for a in range(1, m + 1):
+        running += chi[a]
+        if running == h:
+            return a, h
+    raise RuntimeError("Theorem C's guaranteed offset was not found")
+
+The squaring loop only needs x = 1,\dots,m, not x=1,\dots,p-1: since x^2 \equiv (p-x)^2 \pmod p, every nonzero quadratic residue is already produced by some x \in \{1,\dots,m\}, so extending the loop further would only recompute the same residues. The search loop is bounded at m because Theorem C guarantees a witness within that range; the RuntimeError is a defensive check that should never trigger if p genuinely satisfies the stated hypotheses — it is not expected to fire, but its presence documents the bound as a proof consequence rather than an assumption. The function assumes, and does not itself verify, that p is prime and p \equiv 3 \pmod 4; the assert on S % p == 0 is a partial sanity check on that assumption; it is not a substitute for verifying primality and the congruence condition separately.
+
+6.2 Complexity
+
+• Building the quadratic-residue indicator (is_square): m = (p-1)/2 squarings — O(p) time. This array uses exactly p bytes.
+• Building chi: one further O(p)-time pass. chi is stored here as a Python list, which holds references to Python integer objects rather than packed one-byte values; its actual memory footprint is larger than p bytes by an implementation-dependent constant factor. Both is_square and chi are O(p) memory, but only is_square is literally one byte per residue; a compact signed-byte array (e.g. via array.array or a second bytearray with an offset encoding) would reduce chi's constant factor if memory becomes limiting.
+• Computing h: one O(p)-time pass.
+• Finding a: at most m steps (Theorem C), each O(1) given the precomputed chi — O(p) time, no extra memory.
+
+Total: O(p) time, O(p) memory (word-RAM model, treating arithmetic on O(\log p)-bit integers as constant-cost). This is about as good as can be hoped for an algorithm that must examine individual residues, and is not the bottleneck in practice — p itself is.
+
+6.3 Measured performance
+
+Measured directly against the code in §6.1, single runs, on Python 3.12.3, Linux x86_64, single Intel Xeon core, timed with Python's time.time():
+
+p	Time (array method, §6.1)
+200,723	0.020 s
+1,048,583	0.108 s
+5,308,447	0.560 s
+26,214,439	2.857 s
+
+These are single-run wall-clock measurements, not averages; the scaling is consistent with linear growth in p (roughly 5\times the p, 5$–$6\times the time, with the usual variation expected from short single-run Python benchmarks).
+
+6.4 A memory/computation trade-off for larger p
+
+The array-based is_square/chi pair costs O(p) memory, which becomes the practical limit before time does (at p \approx 275 billion, is_square alone needs roughly 275 GB). An alternative avoids retaining an O(p)-sized character array by computing \chi(t) on demand via Euler's criterion, \chi(t) = t^{(p-1)/2} \bmod p, at the cost of performing a modular exponentiation for each character evaluation:
+
+def find_offset_lowmem(p):
+    """Same result, O(1) stored residues via Euler's criterion instead of
+       an O(p) character array."""
+    m = (p - 1) // 2
+    exp = m
+    def chi(t):
+        t %= p
+        if t == 0:
+            return 0
+        return 1 if pow(t, exp, p) == 1 else -1
+
+    S = sum(t * chi(t) for t in range(1, p))
+    assert S % p == 0
+    h = -S // p
+
+    running = 0
+    for a in range(1, m + 1):
+        running += chi(a)
+        if running == h:
+            return a, h
+    raise RuntimeError("Theorem C's guaranteed offset was not found")
+
+Precisely: this uses O(1) stored residue values (no array of size p), but each character evaluation still requires O(\log p) bits of working storage for the modular exponentiation and O(\log p) modular multiplications. With O(p) total character evaluations, the overall cost is about O(p \log p) modular multiplications, not O(p) — the memory saving is real, but it is not literally O(1) in a bit-complexity sense, only O(1) in the number of p-sized values retained at once.
+
+Measured directly against this code, under the same conditions as §6.3:
+
+p	Array method (§6.1)	Euler's-criterion method (§6.4)
+200,723	0.020 s	0.144 s
+1,048,583	0.108 s	0.746 s
+5,308,447	0.560 s	4.797 s
+
+The roughly 7$–$9\times slowdown observed here is an empirical property of these specific measurements, not a general complexity guarantee; it should not be read as a fixed constant for all p or all implementations.
+
+6.5 Scaling with the Schütte parameter k
+
+Under the Graham–Spencer bound, an admissible prime must satisfy p > k^2 2^{2k-2}; this is a lower bound on p, not an upper bound, so it alone does not imply anything about O(p) as a function of k. For the estimates below, we choose the smallest prime p \equiv 3\pmod4 above this threshold. For that specific choice, the resulting p values are approximately on the scale of k^2 4^k, so the O(p) array algorithm's cost grows exponentially in k along this particular sequence of primes — this is a scaling estimate for the selected prime sequence, not a statement about every admissible p for a given k (an admissible p could in principle be chosen much larger, with correspondingly larger cost):
+
+k	p (smallest prime \equiv3\pmod4 above the Graham–Spencer threshold)	Extrapolated time	Memory (array method)
+7	200,723	0.02 s (measured)	~200 KB
+10	26,214,439	2.9 s (measured)	~26 MB
+12	~604 million (approximate)	~1–2 min (extrapolated)	~600 MB
+14	~13.2 billion (approximate)	~30–45 min (extrapolated)	~13 GB
+16	~275 billion (approximate)	~10–15 hours (extrapolated)	~275 GB
+
+For the array implementation specifically, memory becomes the first practical wall around k \approx 15$–$16 on typical hardware; this depends on the machine's available RAM and Python's object representation, both of which are implementation details rather than fixed thresholds. The Euler's-criterion variant of §6.4 changes this particular trade-off — it does not require an O(p)-sized array — but it does not reduce the underlying O(p) number of character evaluations, so it does not avoid the exponential growth in k along this prime sequence; it only shifts where the practical limit (memory vs. time) is first hit.
+
+6.6 Worked instance
+
+For p = 200{,}723 (used for k=7 in Section 7), find_offset(200723) returns a = 25{,}437, h = 153. Independently: S = \sum_{t=1}^{p-1} t\chi(t) = -30{,}710{,}619, and -S/p = 153, confirming h; C(25{,}437) is the first partial sum reaching 153, confirming a.
+
+The computational pipeline this section establishes is: (1) construct the quadratic character, (2) compute h, (3) find the first partial character sum equal to h — guaranteed, by Theorem C, to terminate within (p-1)/2 steps — and (4) use that offset in the Section 1 construction.
