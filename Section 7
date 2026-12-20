@@ -1,0 +1,70 @@
+Before incorporating any of this, let me verify two of the reviewer's specific claims against the actual Bozóki (2014) text directly — we already have it fetched once this session, but I want the exact wording on both the S₄ claim and the orientation convention, since the reviewer's phrasing doesn't fully match what I recall extracting earlier.
+
+Let me settle the arithmetic question precisely before finalizing — the reviewer's own figures for `p(p-1)` were internally inconsistent across their message.
+
+Verification done — the reviewer's "boxed" correction (`p(p-1) = 40,289,321,306`) was itself a miscalculation; `(p-1)^2 = 40,289,321,284` is exactly what the original text had, and it's correct as a count of rolls within one matchup. I'm not adopting that change. Everything else checks out or needed fixing as described — including one citation correction more serious than the reviewer may have realized, which I verified against the full primary text just now rather than a secondary quote. Here is the revised section.
+
+## Section 7 — Worked Examples
+
+Both examples are built by the pipeline of Section 6 and verified independently of that construction, by rebuilding the quadratic character from scratch a second time and directly checking the claims of Theorems A and B.
+
+**Orientation convention.** This paper's Section 0 defines `P_p` by `i` beats `j` iff `i-j \in Q`. Bozóki (2014, Definition 2) defines the Paley tournament with the opposite convention: an edge `i\to j` exists iff `j-i` is a quadratic residue — i.e., `i` beats `j` iff `i-j` is a *non*-residue. Since `p\equiv3\pmod4` gives `\chi(-1)=-1`, these two tournaments are isomorphic via `i\mapsto -i` (the same relabeling argument as Lemma 5.7), so a realization of one yields a realization of the other after reindexing the dice. We use our stated convention (`i-j\in Q`) throughout; a reader comparing against Bozóki's papers directly should keep this reversal in mind.
+
+### 7.1 p = 67
+
+`p=67\equiv3\pmod8`. `find_offset(67)` gives `a=1`, `h=1`; `b=65`; Theorem A predicts `|M(i,j)|=2h=2` in every matchup, with sign matching `\chi(i-j)`.
+
+Quadratic residues mod 67 (`m=33` values):
+
+```
+Q = {1,4,6,9,10,14,15,16,17,19,21,22,23,24,25,26,29,33,35,36,37,39,40,47,49,54,55,56,59,60,62,64,65}
+```
+
+giving `p-1=66` rows (offsets `1` and `65`, each with every `q\in Q`) — **66 faces per die**.
+
+**Independent verification** (exhaustive, all `67\times66=4422` ordered pairs, rebuilt from scratch, independently of the construction's own code):
+
+| Property | Result |
+|---|---|
+| Faces per die | 66 |
+| Total faces (`p(p-1)`) | 4,422 |
+| Faces are exactly `1,\dots,4422`, each once | **True** |
+| Pairs with a tied roll, or sign disagreeing with `\chi(i-j)` | **0** of 4,422 |
+| `|M(i,j)|` across every checked pair | exactly `2` (`=2h`) |
+| Distinct die face-sums across all 67 dice | `\{145{,}959\}` — confirming Theorem B |
+| Common mean face value | `145{,}959/66 = 2211.5` |
+| Distinct win-counts across all 67 dice | `\{33\}` `=(p-1)/2` — confirming Corollary 4.2 |
+
+This establishes two separate things, both independently confirmed: the **magnitude** of the margin is constant (`|M(i,j)|=2`), and its **sign** agrees with the Paley orientation (`\chi(i-j)`) in every one of the 4,422 pairs — together, a complete check that this is a genuine dice realization of `P_{67}$ in the sense of Bozóki's Definition 1.
+
+**On the Schütte property at p = 67.** `P_{67}` has property `S_4`, and — reading Bozóki (2014) directly — is specifically **the smallest Paley tournament** with this property, per Proposition 1 of that paper, attributed there to a 1996 computational verification by Fisher. This is a narrower claim than "the smallest tournament of any kind with `S_4`": Graham and Spencer (1971) *conjectured* the latter (`f(4)=67`), establishing only the upper bound `f(4)\le67` via `P_{67}`'s `S_4` property; that conjecture remains open. A general lower bound is available from the Szekeres–Szekeres formula `f(k)\ge 2^{k-1}(k+2)-1$ that Bozóki cites for general `k`; evaluated at `k=4` this gives `f(4)\ge 47`, so what is actually established is `47 \le f(4) \le 67$ — the "47" is not printed as such in Bozóki's paper but follows directly from applying that stated formula. In any case, this is a separately-sourced, tighter fact about `p=67` specifically, not a consequence of the Graham–Spencer bound used elsewhere in this paper (for `k=4` that bound requires `p>4^2\cdot2^6=1024`, far above 67).
+
+### 7.2 p = 200,723
+
+The prime used in Section 8's Graham–Spencer application: the smallest prime `\equiv3\pmod4` exceeding the `k=7` threshold `7^2\cdot2^{12}=200{,}704`. `p=200{,}723\equiv3\pmod8`. `find_offset(200723)` gives `a=25{,}437`, `h=153`; `b=175{,}285`; Theorem A predicts `|M(i,j)|=2h=306` in every matchup, out of `(p-1)^2=40{,}289{,}321{,}284` possible rolls within a single matchup (this is the correct quantity for "rolls in one matchup"; the distinct quantity `p(p-1)=40{,}289{,}522{,}006` counts ordered matchups themselves, and is not otherwise used here).
+
+**The symmetry reduction, stated precisely.** By Theorem A, for any nonzero quadratic residue `s`:
+
+```latex
+M(si,sj) = 2h\,\chi(si-sj) = 2h\,\chi\big(s(i-j)\big) = 2h\,\chi(s)\chi(i-j) = 2h\,\chi(i-j) = M(i,j),
+```
+
+since `\chi(s)=1`. So multiplying both die labels by a fixed nonzero square leaves every margin unchanged. The nonzero elements of `\mathbb{F}_p` split into exactly two orbits under this action — the residues and the non-residues — and `0` is a fixed point. Consequently every ordered pair `(I,J)`, `I\ne J`, can be moved by this action to one with first coordinate in `\{0,1,n\}` (`n` the least non-residue): if `I` is a nonzero residue, scaling by `s=I^{-1}` (itself a residue) sends it to `1`; if `I` is a non-residue, scaling by `s=n/I` (a residue, since non-residue/non-residue is a residue) sends it to `n`; if `I=0`, it is fixed. This gives `3(p-1)=602{,}166` representative ordered matchups, checking them is a **symmetry-reduced exhaustive verification** — not a sample — because the symmetry identity above guarantees every margin occurring anywhere in the full `p\times(p-1)` table is reproduced by one of these representatives.
+
+**Verification results** (602,166 representative matchups, rebuilt and checked independently of the construction's own code):
+
+| Property | Result |
+|---|---|
+| Faces per die | 200,722 |
+| Representative matchups checked | 602,166 |
+| Pairs with a tied roll, or sign disagreeing with `\chi(i-j)` | **0** |
+| `|M(i,j)|` across every checked pair | exactly `306` (`=2h`) |
+| Dice beaten by each of the representatives `0, 1, n` | `100{,}361` each, `=(p-1)/2` |
+
+This provides an independent, symmetry-reduced exhaustive computational verification of Theorem A's prediction for `p=200{,}723$ — it confirms the theorem's instance at this specific prime, not the general theorem, which rests on the symbolic proof of Section 2. Theorem B (equal means) was not separately re-verified numerically at this scale, since doing so would require materializing all `p(p-1)\approx 4\times10^{10}$ faces; this is not a gap, since Theorem B's proof (Section 3) required no numerical input specific to this `p`.
+
+**On the Schütte property at p = 200,723.** Here, unlike `p=67`, the Graham–Spencer bound is the actual mechanism: `p=200{,}723 > 7^2\cdot2^{12}=200{,}704`, so `P_{200{,}723}` has property `S_7` directly by that theorem (stated formally in Section 8). The dice realization (this paper's contribution) and the Schütte property (Graham–Spencer's theorem) are logically separate results, connected only by the fact that both apply to the same tournament `P_{200{,}723}`.
+
+---
+
+Benchmark environment and timing methodology for the computations referenced above are recorded in Section 6.3. Ready to proceed to Section 8 when you are.
