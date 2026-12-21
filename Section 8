@@ -1,0 +1,48 @@
+## Section 8 — The Schütte Property Corollary (revised)
+
+This section states, and keeps strictly separate, the one result in this paper that is cited rather than proved: Graham and Spencer's theorem on when a Paley tournament has the Schütte property. Sections 1–5 establish that the dice construction realizes `P_p`; this section's theorem establishes that `P_p` itself, independent of any dice, has a certain combinatorial property. The two are logically distinct, and conflating them would misattribute Graham–Spencer's result to this paper's construction.
+
+### 8.1 The Schütte property
+
+**Definition (Schütte property `S_k`).** A tournament `G` on vertex set `V` has property `S_k` if, for every subset `W\subset V` with `|W|=k`, there exists a vertex `X\in V\setminus W` such that the directed edge `X\to Y` exists for every `Y\in W`.
+
+**Proposition 8.0 (`S_k\Rightarrow S_{k-1}`).** *If `G` has property `S_k`, it has property `S_{k-1}` (for `k\ge2`), and hence `S_{k'}` for every `1\le k'\le k`.*
+
+*Proof.* Let `W'\subset V` with `|W'|=k-1`. Since `|V|\ge k` (property `S_k` presupposes subsets of size `k` exist), extend `W'$ to some `W\supset W'` with `|W|=k`, by adjoining any vertex of `V\setminus W'`. By `S_k`, there exists `X\in V\setminus W` with `X\to Y` for every `Y\in W`. Since `W'\subset W`, in particular `X\to Y` for every `Y\in W'`, and `X\notin W\supset W'` so `X\in V\setminus W'`. This gives `S_{k-1}`. Iterating gives `S_{k'}` for every `k'\le k`. ∎
+
+An `S_k` tournament gives rise directly to a **Schütte-type `(k+1)`-player nontransitive dice game**: whatever `k` *distinct* vertices (dice) the first `k` players choose, a `(k{+}1)`-th player can always choose a vertex `X`, outside that set of `k`, beating all `k` chosen ones — `X` exists by `S_k`, and if the vertices are realized by dice (Theorem A), `X`'s die beats each of the `k` chosen dice with probability strictly greater than `1/2`. (We use "Schütte-type" rather than "nontransitive game" unqualified, since `S_k` guarantees only that *this particular* `(k{+}1)`-th vertex dominates the chosen `k` — not that every subset of `k+1` vertices forms a cyclic or otherwise fully nontransitive sub-tournament.)
+
+### 8.2 Graham–Spencer's theorem (cited, not proved here)
+
+**Theorem (Graham–Spencer, 1971).** *Let `p\equiv3\pmod4` be prime. If `p > k^2\cdot2^{2k-2}`, then `P_p` has property `S_k`.*
+
+This is stated here exactly as cited in Bozóki (2014, Section 2) (itself citing Graham, R. L. and Spencer, J. H., "A constructive solution to a tournament problem," *Canadian Mathematical Bulletin* 14(1), pp. 45–48, 1971), and is not reproved in this paper. It is a statement purely about the tournament `P_p` as an abstract directed graph, on the primes `p\equiv3\pmod4` to which the Paley tournament convention of this paper applies; it makes no reference to dice. It is a *sufficient* condition for `S_k`, not a necessary one — Section 8.5 below gives an instance (`p=67`) where `S_k`-type properties hold well below this threshold.
+
+### 8.3 Combining the two results
+
+**Corollary 8.1.** *Let `p\equiv3\pmod4` be prime, `p>3`, and let `k` be a positive integer with `p>k^2\cdot2^{2k-2}`. Let `a` be an offset satisfying `F(a)=0` (guaranteed to exist by Theorem C), and let `D_0,\dots,D_{p-1}` be the dice built from it as in Section 1 (applying Lemma 5.7's relabeling if `h<0`). Then this set of `p` dice:*
+
+1. *realizes `P_p` exactly (Theorem A), with `p-1` faces per die, equal means (Theorem B), and an identical win probability `\tfrac12+\tfrac{h}{(p-1)^2}` in every winning matchup (Corollary 4.1); and*
+2. *forms a valid Schütte-type `(k+1)`-player nontransitive dice game: for any `k` distinct dice chosen from `D_0,\dots,D_{p-1}` by `k` players, a `(k{+}1)`-th player can always choose a die outside that set of `k` that beats all `k` of theirs, each with probability exactly `\tfrac12+\tfrac{h}{(p-1)^2}`.*
+
+*Proof.* Claim 1 is Theorem A, Theorem B, and Corollary 4.1 directly, with existence of `a` from Theorem C. Claim 2 follows from the Graham–Spencer theorem (§8.2) applied to `P_p` (valid since `p>k^2 2^{2k-2}` by hypothesis), giving `P_p` property `S_k`; combined with claim 1 (the dice realize `P_p`, with constant margin), the `S_k`-guaranteed vertex `X` (outside the chosen `k`-subset, by Definition 8.1) corresponds to an actual die beating all `k` chosen dice, each at the fixed probability `\tfrac12+\tfrac{h}{(p-1)^2}` given by Corollary 4.1. ∎
+
+**The equal-probability observation.** Property `S_k` alone guarantees only `P(X>Y_i)>1/2` for each opponent `Y_i` — not that these probabilities agree with one another. This construction supplies the strictly stronger fact that `P(X>Y_i)=\tfrac12+\tfrac{h}{(p-1)^2}` identically for every opponent `Y_i`. This is a genuine additional property of this dice construction specifically (a consequence of Theorem A's constant-margin property), not a feature of `S_k` tournaments in general.
+
+### 8.4 Instantiation at p = 200,723 (k = 7)
+
+As computed in Section 7.2: `7^2\cdot2^{12}=200{,}704`, and `p=200{,}723>200{,}704`, so Corollary 8.1 applies with `k=7`. With `a=25{,}437`, `h=153`: the 200,723 dice constructed in Section 1 realize `P_{200{,}723}` (verified independently in Section 7.2) and form a Schütte-type 8-player nontransitive dice game, in which the 8th player can always find a die, outside the seven chosen, beating all 7 opponents' choices, each with probability exactly
+
+```latex
+\frac12 + \frac{153}{40{,}289{,}321{,}284} \;=\; 0.5000000038 \text{ (to 10 decimal places)}.
+```
+
+This combination is worth noting explicitly: each individual matchup carries only an extremely small advantage — a winning probability barely above one half — yet the Schütte property guarantees that, regardless of which seven *distinct* dice are chosen, an eighth die exists beating all seven of them simultaneously. The tiny per-matchup edge and the guaranteed collective dominance are not in tension; they are exactly what Theorem A (constant small margin) and Graham–Spencer (existence of a dominating vertex) combine to produce.
+
+### 8.5 A note on p = 67
+
+As discussed in Section 7.1, `P_{67}` has property `S_4` — but this is *not* an instance of Corollary 8.1 as stated, since `p=67` does not satisfy the Graham–Spencer hypothesis for `k=4` (`4^2\cdot2^6=1024>67`). `P_{67}`'s `S_4` property instead rests on the computational verification attributed to Fisher (1996), reported by Bozóki (2014, Proposition 1) as a private communication relayed through Reid, McRae, Hedetniemi, and Hedetniemi (2004) — not on this paper's Corollary 8.1, and not on a directly published proof by Fisher. The dice realization constructed for `p=67` in Section 7.1 is still valid by Theorem A directly, independent of any Schütte-property argument; combined with this separately-cited fact that `P_{67}` has `S_4`, it gives a valid Schütte-type 5-player nontransitive dice game at `p=67` — but this combination is licensed by the separately-cited `S_4` fact together with Theorem A, not by Corollary 8.1's proof, which specifically invokes Graham–Spencer and does not apply at this `p`.
+
+---
+
+Ready for Section 9 (summary and scope) when you are.
