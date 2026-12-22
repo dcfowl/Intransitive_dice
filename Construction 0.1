@@ -1,0 +1,47 @@
+The idea is to use **one block** of your construction instead of two, then adjust die 0.
+
+**Ingredients**
+
+- A prime p ≡ 3 (mod 4), with m = (p−1)/2.
+- Q, the m nonzero squares mod p.
+- h = −(1/p)·Σ tχ(t), summed over t = 1 to p−1.
+- An offset a ≤ m with χ(1) + … + χ(a) = h.
+
+**Build it**
+
+Each die gets one face for each q in Q. The face in row r is pr plus a position within that block:
+
+- **Dice j = 1 to p−1:** take x = (a + qj) mod p.
+- **Die 0:** take x = m + ½, the middle of the block.
+
+Then renumber all the faces in order as 1, 2, 3, …
+
+**The one condition**
+
+Exactly (m−h)/2 of the squares q must have (a+q) mod p ≤ m. If so, die i beats die j exactly when i − j is a square, with margin h every time.
+
+**Example: p = 11** (a = 3, h = 1, Q = {1,3,4,5,9})
+
+| Die | Faces |
+|---|---|
+| 0 | 6, 17, 28, 39, 50 |
+| 1 | 4, 18, 30, 42, 46 |
+| 2 | 5, 21, 23, 36, 55 |
+| 3 | 7, 13, 26, 41, 53 |
+| 4 | 8, 15, 31, 35, 51 |
+| 5 | 9, 19, 24, 40, 48 |
+| 6 | 10, 22, 27, 34, 47 |
+| 7 | 11, 14, 32, 38, 45 |
+| 8 | 1, 16, 25, 44, 54 |
+| 9 | 2, 20, 29, 37, 52 |
+| 10 | 3, 12, 33, 43, 49 |
+
+Every die sums to **140**, and every winner takes **13 of 25 rolls**. Write each number twice and these fit on eleven d10s.
+
+**Why it works**
+
+- **Different rows cancel**, so only faces in the same row matter.
+- **Between dice other than die 0**, one block gives a margin of exactly hχ(i−j), by the same floor-sum argument as your Theorem A.
+- **Die 0** sits in the middle of every row. The condition makes it lose by h to the dice it should lose to, and balance then makes it beat the rest by h.
+
+For p ≡ 7 (mod 8) you can take a = m, and the condition holds automatically. For p ≡ 3 (mod 8) you have to check it: it holds for some primes, such as 11, 19 and 67, but not all.
