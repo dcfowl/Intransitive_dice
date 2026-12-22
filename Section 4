@@ -1,0 +1,31 @@
+## Section 4 — Win Probabilities and Regularity (revised)
+
+This section collects the direct corollaries of Theorem A (Section 2). Unlike the original version of this section, the results below assume only `h\ne0` (Proposition 5.4) — not a specific sign for `h`. The question of which *orientation* (`P_p` itself, or its reversal) a given construction realizes is a separate matter, addressed at the end of this section and resolved fully in Section 5.4 (Lemma 5.7).
+
+**Corollary 4.1 (Win probability).** *Under hypothesis `(\ast)`, and given `h\ne0` (Proposition 5.4), for every `i \ne j`:*
+
+```latex
+\boxed{P(D_i > D_j) \;=\; \frac12 \;+\; \frac{h\,\chi(i-j)}{(p-1)^2}.}
+```
+
+*Proof.* By Proposition 1(b), `D_i` and `D_j` are disjoint, so with `W(i,j), L(i,j)` as in Lemma 2 (Section 1), `W(i,j)+L(i,j) = (p-1)^2` exactly. By Theorem A, `W(i,j)-L(i,j) = M(i,j) = 2h\chi(i-j)`. Solving the two linear equations:
+
+```latex
+W(i,j) = \frac{(p-1)^2 + 2h\chi(i-j)}{2}, \qquad P(D_i>D_j) = \frac{W(i,j)}{(p-1)^2} = \frac12 + \frac{h\chi(i-j)}{(p-1)^2}. \qquad\blacksquare
+```
+
+This formula is valid for `h` of either sign, and requires no assumption on which sign occurs: it simply reports the actual win probability of the construction as built, whatever that construction's orientation turns out to be. Note the probability is **identical across every matchup with the same value of `\chi(i-j)`** — there are exactly two distinct win probabilities overall (`\tfrac12+\tfrac{h}{(p-1)^2}` and `\tfrac12-\tfrac{h}{(p-1)^2}`, these being complementary), not merely two distinct *signs* of advantage.
+
+**Corollary 4.2 (Regularity).** *Under hypothesis `(\ast)` and `h\ne0`, every die `D_j` beats exactly `(p-1)/2` of the other `p-1` dice, and loses to the remaining `(p-1)/2`, regardless of the sign of `h`.*
+
+*Proof.* By Corollary 4.1, `D_j` beats `D_i` exactly when `h\chi(j-i)>0`, i.e. — since `h\ne0` — when `\chi(j-i)` has the same sign as `h`. Either way (whether that means `\chi(j-i)=1` or `\chi(j-i)=-1`), as `i` ranges over `\{0,\dots,p-1\}\setminus\{j\}`, the quantity `j-i` ranges bijectively over `\{1,\dots,p-1\}`, of which exactly `(p-1)/2` values are quadratic residues and exactly `(p-1)/2` are non-residues. So `D_j` beats exactly `(p-1)/2` other dice (those `i` with `\chi(j-i)` matching the sign of `h`), and loses to the remaining `(p-1)/2`, irrespective of which sign `h` has. ∎
+
+So the tournament realized by the construction is **regular** — every vertex has out-degree `(p-1)/2` — matching the regularity of `P_p` itself, whichever orientation (direct or reversed) the construction happens to realize.
+
+**On orientation.** By Proposition 1(b), the face sets of distinct dice are disjoint, so no independent roll can produce a tie, and the construction realizes *some* complete tournament with the Paley structure. Whether it realizes `P_p` exactly as defined in Section 0 (`i` beats `j` iff `i-j\in Q`) or its reversal depends on the sign of `h`: by Theorem A, `D_i` beats `D_j` exactly when `h\chi(i-j)>0`, which matches `P_p`'s own orientation precisely when `h>0`. Section 5.4 (Lemma 5.7) shows that if `h<0`, relabeling the dice by `D'_i := D_{[-i]_p}` produces a construction with the same faces and the same means, realizing `P_p` directly rather than its reversal. So Theorem A and Corollaries 4.1–4.2 hold unconditionally for the construction as built; realizing `P_p` *in the exact orientation of Section 0's definition* may additionally require that relabeling, as made precise in Section 5.
+
+**Summary of Sections 1–4.** Conditional on the standing hypothesis `(\ast)` and on `h\ne0` (both established unconditionally for every `p\equiv3\pmod4`, `p>3` in Section 5), the construction of Section 1 — applying Lemma 5.7's relabeling when `h<0` — is a dice realization (in the sense of Bozóki's Definition 1) of the Paley tournament `P_p`, with:
+- exactly `p-1` faces per die, using every integer `1,\dots,p(p-1)` exactly once (Proposition 1);
+- an identical win probability `\tfrac12+\tfrac{|h|}{(p-1)^2}` in every winning matchup, and its complement in every losing one (Corollary 4.1);
+- equal face sums — and hence equal means — across all `p` dice (Theorem B);
+- regularity: every die beats exactly half of the remaining dice (Corollary 4.2).
